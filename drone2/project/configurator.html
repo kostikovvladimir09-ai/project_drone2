@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Конфигуратор — DroneConfig</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styleindex.css">
+  <link rel="stylesheet" href="configurator.css">
+  <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+  <script nomodule src="https://unpkg.com/@google/model-viewer/dist/model-viewer-legacy.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="logo" href="index.html">DroneConfig</a>
+      <nav class="menu">
+        <a href="index.html">Главная</a>
+        <a href="configurator.html" class="active">Конфигуратор</a>
+        <a href="mybuilds.html">Мои сборки</a>
+        <a href="profile.php">Профиль</a>
+      </nav>
+
+    </div>
+
+  </header>
+
+
+  <main>
+    <section class="container configurator">
+      <h1>Конфигуратор</h1>
+      <p class="lead">Выберите детали.</p>
+
+      <div class="parts-grid">
+        <article class="part-card" data-key="frame" data-default-title="Рама" data-default-desc="Выберите вариант из списка ниже">
+          <div class="model-box is-hidden" aria-hidden="true"></div>
+          <div class="part-info">
+            <h3 class="part-title">Рама</h3>
+            <p class="part-desc">Выберите вариант из списка ниже.</p>
+            <div class="part-price" aria-live="polite"></div>
+            <select class="select">
+              <option value="">Выберите вариант</option>
+            </select>
+          </div>
+        </article>
+
+        <article class="part-card" data-key="camera" data-default-title="Камера" data-default-desc="Выберите вариант из списка ниже">
+          <div class="model-box is-hidden" aria-hidden="true"></div>
+          <div class="part-info">
+            <h3 class="part-title">Камера</h3>
+            <p class="part-desc">Выберите вариант из списка ниже.</p>
+            <div class="part-price" aria-live="polite"></div>
+            <select class="select">
+              <option value="">Выберите вариант</option>
+            </select>
+          </div>
+        </article>
+
+        <article class="part-card" data-key="controller" data-default-title="Полётный контроллер" data-default-desc="Выберите вариант из списка ниже">
+          <div class="model-box is-hidden" aria-hidden="true"></div>
+          <div class="part-info">
+            <h3 class="part-title">Полётный контроллер</h3>
+            <p class="part-desc">Выберите вариант из списка ниже.</p>
+            <div class="part-price" aria-live="polite"></div>
+            <select class="select">
+              <option value="">Выберите вариант</option>
+            </select>
+          </div>
+        </article>
+
+        <article class="part-card" data-key="motor" data-default-title="Мотор" data-default-desc="Выберите вариант из списка ниже">
+          <div class="model-box is-hidden" aria-hidden="true"></div>
+          <div class="part-info">
+            <h3 class="part-title">Мотор</h3>
+            <p class="part-desc">Выберите вариант из списка ниже.</p>
+            <div class="part-price" aria-live="polite"></div>
+            <select class="select">
+              <option value="">Выберите вариант</option>
+            </select>
+          </div>
+        </article>
+
+        <article class="part-card" data-key="battery" data-default-title="Аккумулятор" data-default-desc="Выберите вариант из списка ниже">
+          <div class="model-box is-hidden" aria-hidden="true"></div>
+          <div class="part-info">
+            <h3 class="part-title">Аккумулятор</h3>
+            <p class="part-desc">Выберите вариант из списка ниже.</p>
+            <div class="part-price" aria-live="polite"></div>
+            <select class="select">
+              <option value="">Выберите вариант</option>
+            </select>
+          </div>
+        </article>
+
+        <article class="part-card" data-key="propellers" data-default-title="Пропеллеры" data-default-desc="Выберите вариант из списка ниже">
+          <div class="model-box is-hidden" aria-hidden="true"></div>
+          <div class="part-info">
+            <h3 class="part-title">Пропеллеры</h3>
+            <p class="part-desc">Выберите вариант из списка ниже.</p>
+            <div class="part-price" aria-live="polite"></div>
+            <select class="select">
+              <option value="">Выберите вариант</option>
+            </select>
+          </div>
+        </article>
+
+      </div>
+
+
+      <section class="final" id="final">
+        <div class="final-card">
+          <div class="final-model"></div>
+
+          <div class="final-info">
+            <h3>GEPRC Cinelog30 V2 HD O3 TBS</h3>
+            <ul class="final-list" id="finalList"></ul>
+            <div class="final-total" id="finalTotal"></div>
+            <div class="final-actions">
+              <button class="btn primary" id="saveBuild">Сохранить сборку</button>
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+    </section>
+
+  </main>
+
+
+  <footer class="site-footer">
+    <div class="container">© 2025-2026 DroneConfig</div>
+
+  </footer>
+
+
+  <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+  <script src="https://unpkg.com/three@0.160.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="https://unpkg.com/three@0.160.0/examples/js/loaders/GLTFLoader.js"></script>
+
+
+  <script src="js/configurator.js"></script>
+</body>
+</html>

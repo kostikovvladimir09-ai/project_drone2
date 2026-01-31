@@ -1,0 +1,390 @@
+main {
+  padding-bottom: 60px;
+}
+
+.configurator {
+  padding: 44px 0 0;
+  display: grid;
+  gap: 20px;
+}
+
+.configurator h1 {
+  margin: 0 0 8px;
+  font-size: clamp(26px, 3.5vw, 40px);
+  letter-spacing: -0.2px;
+}
+
+.lead {
+  margin: 0 0 26px;
+  color: var(--muted);
+  white-space: pre-line;
+  max-width: 680px;
+}
+
+.parts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.part-card {
+  background: var(--panel);
+  border: 1px solid var(--ring);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.2s ease;
+}
+
+.part-card::before {
+  content: none;
+}
+
+.part-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+  border-color: rgba(59, 130, 246, 0.32);
+}
+
+.model-box {
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  border-bottom: 1px dashed rgba(148, 163, 184, 0.18);
+  position: relative;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent 42%), var(--bg-2);
+}
+
+.model-box.is-hidden {
+  display: none;
+}
+
+.model-box .thumb,
+.final-model .thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  background: var(--bg-2);
+}
+
+.model-box.multi {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 10px;
+  background: var(--bg-2);
+}
+
+.battery-3d {
+  height: 200px;
+  border-bottom: 1px dashed var(--ring);
+  background: var(--bg-2);
+  display: flex;
+}
+
+.viewer {
+  width: 100%;
+  height: 100%;
+}
+
+.part-info {
+  padding: 16px;
+  display: grid;
+  gap: 8px;
+  position: relative;
+  z-index: 1;
+}
+
+.part-info h3 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.part-info p {
+  margin: 0;
+  color: var(--muted);
+  white-space: pre-line;
+}
+
+.select {
+  width: 100%;
+  height: 46px;
+  border-radius: 12px;
+  border: 1px solid var(--ring);
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--text);
+  padding: 0 40px 0 12px;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cpath fill='%239ca3af' d='M5.5 7.5l4.5 4.7 4.5-4.7 1.2 1.2-5.7 5.8-5.7-5.8z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+.select:focus {
+  border-color: rgba(59, 130, 246, 0.55);
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+select.select.is-native-hidden {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+}
+
+.dk-select {
+  width: 100%;
+}
+
+.dk-select__trigger {
+  width: 100%;
+  height: 46px;
+  border-radius: 12px;
+  border: 1px solid var(--ring);
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--text);
+  padding: 0 40px 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+  text-align: left;
+}
+
+.dk-select__trigger::after {
+  content: '';
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cpath fill='%239ca3af' d='M5.5 7.5l4.5 4.7 4.5-4.7 1.2 1.2-5.7 5.8-5.7-5.8z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.dk-select__trigger:focus {
+  outline: none;
+  border-color: rgba(59, 130, 246, 0.55);
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.dk-select__trigger.is-placeholder {
+  color: rgba(148, 163, 184, 0.9);
+}
+
+.dk-select__menu {
+  position: fixed;
+  z-index: 2000;
+  min-width: 240px;
+  max-width: 520px;
+  max-height: 320px;
+  overflow: auto;
+  padding: 6px;
+  border-radius: 14px;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  background: rgba(15, 23, 42, 0.92);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(10px);
+  display: none;
+}
+
+.dk-select__menu.is-open {
+  display: block;
+  animation: dkSelectIn 120ms ease-out;
+}
+
+@keyframes dkSelectIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.dk-select__option {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: rgba(226, 232, 240, 0.96);
+  padding: 10px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dk-select__option:hover {
+  background: rgba(148, 163, 184, 0.12);
+}
+
+.dk-select__option[aria-selected='true'] {
+  background: rgba(59, 130, 246, 0.16);
+}
+
+.dk-select__option:focus {
+  outline: none;
+  background: rgba(148, 163, 184, 0.14);
+}
+
+.final {
+  margin: 32px 0 0;
+  display: none;
+}
+
+.final-card {
+  background: var(--panel-strong);
+  border: 1px solid var(--ring);
+  border-radius: var(--radius);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.final-model {
+  height: 340px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  border-right: 1px solid var(--ring);
+  background: var(--bg-2);
+}
+
+
+.final-model .model-box {
+  width: 100%;
+  height: 100%;
+  border-bottom: 0;
+}
+
+.final-model .model-box.multi {
+  background: var(--bg-2);
+}
+
+.final-info {
+  padding: 22px;
+  display: grid;
+  gap: 14px;
+}
+
+.final-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+  color: var(--muted);
+  white-space: pre-line;
+}
+
+.model-box::before {
+  content: none;
+}
+
+.model-box model-viewer,
+.final-model model-viewer {
+  --poster-color: transparent;
+  background: transparent;
+  filter: drop-shadow(0 18px 18px rgba(0, 0, 0, 0.35));
+}
+
+.final-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.model-box model-viewer {
+  width: 100%;
+  height: 100%;
+}
+
+@media (max-width: 1024px) {
+
+  .final-card {
+    grid-template-columns: 1fr;
+  }
+
+  .final-model {
+    border-right: 0;
+    border-bottom: 1px dashed var(--ring);
+  }
+}
+
+@media (max-width: 720px) {
+  .configurator {
+    padding-top: 32px;
+  }
+}
+
+
+
+
+.part-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.part-card .part-title::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(59, 130, 246, 0.65);
+}
+.part-card[data-key='frame'] .part-title::before { content: '🧩'; width: auto; height: auto; background: none; box-shadow: none; }
+.part-card[data-key='camera'] .part-title::before { content: '📷'; width: auto; height: auto; background: none; box-shadow: none; }
+.part-card[data-key='controller'] .part-title::before { content: '🧠'; width: auto; height: auto; background: none; box-shadow: none; }
+.part-card[data-key='motor'] .part-title::before { content: '⚙️'; width: auto; height: auto; background: none; box-shadow: none; }
+.part-card[data-key='battery'] .part-title::before { content: '🔋'; width: auto; height: auto; background: none; box-shadow: none; }
+.part-card[data-key='propellers'] .part-title::before { content: '🌀'; width: auto; height: auto; background: none; box-shadow: none; }
+
+.part-price {
+  margin-top: 2px;
+  font-size: 14px;
+  color: rgba(226, 232, 240, 0.92);
+}
+
+.part-price.is-muted {
+  color: var(--muted);
+}
+
+.part-price .note {
+  color: var(--muted);
+  font-weight: 500;
+  margin-left: 6px;
+}
+
+.final-total {
+  padding-top: 10px;
+  border-top: 1px dashed rgba(148, 163, 184, 0.22);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.final-total .label {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.final-total .value {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.1px;
+}

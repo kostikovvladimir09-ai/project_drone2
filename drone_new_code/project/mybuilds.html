@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Мои сборки — DroneConfig</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styleindex.css">
+  <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="logo" href="index.html">DroneConfig</a>
+      <nav class="menu">
+        <a href="index.html">Главная</a>
+        <a href="configurator.html">Конфигуратор</a>
+        <a href="mybuilds.html" class="active">Мои сборки</a>
+        <a href="profile.php">Профиль</a>
+      </nav>
+
+    </div>
+
+  </header>
+
+
+  <main>
+    <section class="container wrap">
+      <div class="builds-head">
+        <div>
+          <p class="overline">Ваши сохранённые конфигурации</p>
+          <h1>Мои сборки</h1>
+          <p class="lead">Здесь отображаются сборки, сохранённые в вашем аккаунте.</p>
+        </div>
+        <div class="builds-legend">
+          <span class="legend-dot primary"></span> Итоговая 3D‑модель, если есть
+        </div>
+      </div>
+
+      <div id="empty" class="build-item" style="display:none;color:var(--muted)">У вас пока нет сохранённых сборок.</div>
+
+      <div id="builds" class="builds builds-grid"></div>
+
+    </section>
+
+  </main>
+
+
+  <footer class="site-footer">
+    <div class="container">© 2025-2026 DroneConfig</div>
+
+  </footer>
+
+
+  <script src="js/mybuilds.js"></script>
+</body>
+</html>

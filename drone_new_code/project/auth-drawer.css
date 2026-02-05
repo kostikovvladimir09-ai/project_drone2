@@ -1,0 +1,146 @@
+.drawer {
+  position:fixed;
+  inset:0;
+  display:none
+}
+
+.drawer.open {
+  display:block
+}
+
+.drawer__overlay {
+  position:absolute;
+  inset:0;
+  background:rgba(9,12,16,.55);
+  backdrop-filter:blur(2px);
+  opacity:0;
+  transition:opacity .2s ease
+}
+
+.drawer.open .drawer__overlay {
+  opacity:1
+}
+
+.drawer__panel {
+  position:absolute;
+  top:0;
+  right:-420px;
+  width:420px;
+  max-width:100%;
+  height:100%;
+  background:var(--panel-strong);
+  box-shadow:-18px 0 44px rgba(0,0,0,.35);
+  transition:right .28s ease;
+  display:flex;
+  flex-direction:column
+}
+
+.drawer.open .drawer__panel {
+  right:0
+}
+
+.drawer__header {
+  padding:12px 16px;
+  border-bottom:1px solid var(--ring);
+  display:flex;
+  justify-content:flex-end
+}
+
+.drawer__close {
+  appearance:none;
+  background:transparent;
+  border:none;
+  border-radius:10px;
+  color:#e7ecf3;
+  height:36px;
+  padding:0 10px
+}
+
+.drawer__content {
+  padding:16px;
+  overflow:auto;
+  flex:1
+}
+
+.form.screen {
+  display:grid;
+  gap:12px;
+  background:var(--bg-2);
+  border:1px solid var(--ring);
+  border-radius:12px;
+  padding:16px
+}
+
+.screen-title {
+  margin:0 0 8px
+}
+
+.helper {
+  color:#98a2b3;
+  font-size:14px;
+  margin-bottom:4px;
+  display:block
+}
+
+.input {
+  width:100%;
+  background:rgba(255,255,255,0.02);
+  border:1px solid var(--ring);
+  border-radius:10px;
+  color:#e7ecf3;
+  padding:10px 12px
+}
+
+.input-wrap {
+  display:grid;
+  gap:6px
+}
+
+.field {
+  display:flex;
+  align-items:center;
+  gap:8px
+}
+
+.toggle-visibility {
+  height:40px;
+  min-width:40px;
+  display:grid;
+  place-items:center;
+  border-radius:10px;
+  border:1px solid var(--ring);
+  background:var(--bg-2);
+  color:#e7ecf3
+}
+
+.icon {
+  width:18px;
+  height:18px;
+  display:block
+}
+
+.btn.block {
+  width:100%
+}
+
+.row-end {
+  display:flex;
+  justify-content:flex-end;
+  color:#98a2b3;
+  font-size:14px
+}
+
+.link {
+  color:var(--accent);
+  text-decoration:none
+}
+
+.link:hover {
+  color:var(--accent-2)
+}
+
+.drawer :focus {
+  outline:none;
+  box-shadow:none
+}
+
